@@ -14,7 +14,7 @@ export function SearchPage() {
 
   const { data, isPending, isError, error } = useQuery({
     // キーワードを queryKey に含める。
-    // キーワードが変わると別のキャッシュになり、自動で取得し直す。
+    // キーワードが変わると別のキャッシュになり、自動で取得する。
     // 一度検索したキーワードに戻ると、キャッシュからすぐ表示される。
     queryKey: ['products', 'search', keyword],
     queryFn: () => searchProducts(keyword),

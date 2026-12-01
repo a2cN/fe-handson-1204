@@ -4,7 +4,8 @@
 
 | ファイル | 内容 |
 |---|---|
-| [missions.md](missions.md) | 問題文(ミッション1・2、発展1〜4) |
+| [missions.md](missions.md) | ミッション: ショップの設定、遊び方、ルール、ミッション1・2(必須) |
+| [advanced.md](advanced.md) | 発展ミッション: 発展1〜4 |
 
 技術の解説(TanStack Query の考え方、`queryKey`、`staleTime` など)も、今後ここに追加する予定です。
 

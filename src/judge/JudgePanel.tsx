@@ -1,4 +1,5 @@
 import { useState, useSyncExternalStore } from 'react'
+import { useLocation } from 'react-router'
 import { badgeStore } from './badges'
 import { CurrentMission } from './CurrentMission'
 import { missions, type Mission } from './missions'
@@ -19,6 +20,9 @@ export function JudgePanel() {
   const [animating, setAnimating] = useState<string[]>([])
   // バッジを押して選んだ課題。未選択なら、まだクリアしていない最初の課題を「今やること」にする
   const [selectedId, setSelectedId] = useState<string | null>(null)
+
+  // 解答例のページでは「今やること」を出さない(課題ではないため)
+  const isAnswerPage = useLocation().pathname.startsWith('/answers')
 
   const firstUncleared = missions.find((m) => !earned.includes(m.id)) ?? null
   const current = missions.find((m) => m.id === selectedId) ?? firstUncleared
@@ -48,12 +52,14 @@ export function JudgePanel() {
 
   return (
     <section className="judge-panel" aria-label="判定">
-      <CurrentMission
-        mission={current}
-        index={current ? missions.indexOf(current) : missions.length}
-        total={missions.length}
-        isCleared={current ? earned.includes(current.id) : true}
-      />
+      {!isAnswerPage && (
+        <CurrentMission
+          mission={current}
+          index={current ? missions.indexOf(current) : missions.length}
+          total={missions.length}
+          isCleared={current ? earned.includes(current.id) : true}
+        />
+      )}
 
       <ul className="badges" aria-label="バッジ(押すと、その課題を表示)">
         {missions.map((m) => {

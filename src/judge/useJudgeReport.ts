@@ -33,7 +33,7 @@ export function useReportSearch() {
   }
 }
 
-/** MissionScope から呼ぶ。詳細から一覧に戻ったとき、一覧のリクエストが出なかったかを記録する */
+/** MissionScope から呼ぶ。詳細から一覧に戻ったとき、キャッシュで出たか、一覧のリクエストが出なかったかを記録する */
 export function useReportReturnToList() {
   const { pathname } = useLocation()
   const prev = useRef(pathname)
@@ -52,6 +52,9 @@ export function useReportReturnToList() {
       return
     }
     if (pathname !== '/' || !isDetail(from) || !leftListAt.current) return
+
+    // 戻った時点で一覧のキャッシュがあれば、読み込み中を挟まずに一覧が出ている(ミッション1)
+    if (hasListData(judgeEvents.keywords())) judgeEvents.record('list-returned-from-cache')
 
     const since = leftListAt.current
     // 再取得が始まるなら、戻った直後にリクエストが記録される。少し待ってから確かめる

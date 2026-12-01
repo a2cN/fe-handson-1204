@@ -12,24 +12,27 @@ type Props = {
 export function PurchaseButton({ product }: Props) {
   const queryClient = useQueryClient()
 
-  const mutation = useMutation({
-    // mutationFn: 更新する関数(useQuery の queryFn にあたる)
-    mutationFn: () => purchaseProduct(product),
-    // 成功したら、['products'] で始まるキャッシュ(一覧・詳細・検索)をすべて無効化する。
-    // 表示中のものはすぐに取得し直され、在庫の表示が最新になる。
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['products'] }),
+  // 講義のスライドと同じく、分割代入せずに「変数名.mutate()」で呼ぶ形にしている
+  const purchase = useMutation({
+    // mutationFn: 更新する関数(useQuery の queryFn にあたる)。mutate(product) の product が渡る
+    mutationFn: purchaseProduct,
+    // 成功したら、['products'] で始まるキャッシュ(一覧・詳細・検索)に「古い」と印を付ける(invalidate)。
+    // 表示中のものはすぐに再取得され、在庫の表示が最新になる。
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['products'] })
+    },
   })
 
-  const message = mutation.isSuccess
+  const message = purchase.isSuccess
     ? '購入しました'
-    : mutation.isError
+    : purchase.isError
       ? '購入に失敗しました'
       : null
 
   return (
     <PurchaseControl
-      onPurchase={() => mutation.mutate()}
-      isPurchasing={mutation.isPending}
+      onPurchase={() => purchase.mutate(product)}
+      isPurchasing={purchase.isPending}
       soldOut={product.stock <= 0}
       message={message}
     />

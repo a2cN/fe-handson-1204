@@ -4,6 +4,7 @@
 export type JudgeEvent =
   | 'list-loading-shown' // 一覧で、useQuery の読み込み中に「読み込み中」が出た
   | 'list-error-shown' // 一覧で、useQuery がエラーのときに「エラー」が出た
+  | 'list-returned-from-cache' // 詳細から一覧に戻ったとき、キャッシュのデータですぐに一覧が出た
   | 'list-returned-without-refetch' // 詳細から一覧に戻ったとき、一覧のリクエストが出なかった
 
 const events = new Set<JudgeEvent>()

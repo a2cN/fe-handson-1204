@@ -15,7 +15,6 @@ export function ProductCard({ product }: Props) {
       <span className="product-category">{product.category}</span>
       <span className="product-name">{product.name}</span>
       <span className="product-price">{formatPrice(product.price)}</span>
-      <span className="product-stock">在庫 {product.stock}</span>
     </Link>
   )
 }
