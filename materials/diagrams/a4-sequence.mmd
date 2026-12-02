@@ -1,0 +1,11 @@
+sequenceDiagram
+  actor U as お客さん
+  participant P as 商品詳細
+  participant C as キャッシュ
+  participant API as API
+  U->>P: 購入する
+  P->>API: POST(購入)
+  API-->>P: 成功
+  P->>C: invalidateQueries<br>['products'] で始まるキーに「古い」と印を付ける
+  C->>API: 表示中の詳細をすぐ再取得
+  API-->>P: 減った在庫を表示

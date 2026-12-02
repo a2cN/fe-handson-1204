@@ -8,7 +8,8 @@
     "api": "node scripts/reset-db.mjs && json-server --watch db.json --port 3001",
     "build": "tsc -b && vite build",
     "lint": "oxlint src",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "diagrams": "bash scripts/build-diagrams.sh"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.4",

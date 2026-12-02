@@ -1,0 +1,13 @@
+{
+  "theme": "default",
+  "themeVariables": {
+    "fontFamily": "Noto Sans CJK JP, sans-serif"
+  },
+  "flowchart": {
+    "htmlLabels": false,
+    "wrappingWidth": 320
+  },
+  "sequence": {
+    "mirrorActors": true
+  }
+}

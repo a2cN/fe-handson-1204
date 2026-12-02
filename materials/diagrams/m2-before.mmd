@@ -1,0 +1,11 @@
+sequenceDiagram
+  actor U as お客さん
+  participant P as 一覧の画面
+  participant C as キャッシュ
+  participant API as 一覧の API(重い)
+  U->>P: 詳細から戻る
+  C-->>P: すぐに表示
+  P->>API: 裏で GET /products(約3秒の重い処理)
+  U->>P: また詳細から戻る
+  C-->>P: すぐに表示
+  P->>API: 裏で GET /products(また重い処理)

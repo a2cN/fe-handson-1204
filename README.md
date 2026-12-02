@@ -42,7 +42,7 @@ npm run dev
 | 発展3 | TanStack Query Devtools でキャッシュを見る | `src/mission/DevtoolsSetup.tsx` | どの課題の画面でも |
 | 発展4 | `useMutation` と `invalidateQueries` で購入を反映する | `src/mission/PurchaseButton.tsx` | 商品詳細の「購入する」ボタン |
 
-課題の詳しい内容(やること、ヒント、クリア条件)は、[ミッション](materials/missions.md)・[発展ミッション](materials/advanced.md)と、各ファイルの先頭の `★` 付きのコメントに書いてあります。どちらも同じ内容です。
+課題の詳しい内容(依頼、やること、クリア条件)は、図つきで[ミッション](materials/missions.md)・[発展ミッション](materials/advanced.md)に書いてあります。VS Code のプレビューで開いてください。
 
 ## 編集するファイル
 

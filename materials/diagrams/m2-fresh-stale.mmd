@@ -1,0 +1,2 @@
+flowchart LR
+  A["取得した"] -->|staleTime の間| B["fresh(新鮮)<br>戻っても再取得しない"] -->|時間が過ぎる| C["stale(古い)<br>戻ったら裏で再取得する"]

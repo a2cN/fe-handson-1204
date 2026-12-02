@@ -1,0 +1,12 @@
+sequenceDiagram
+  actor U as お客さん
+  participant P as 一覧の画面
+  participant API as 一覧の API(重い)
+  U->>P: 詳細から戻る
+  P->>API: GET /products
+  Note over P: 読み込み中(約3秒)
+  API-->>P: 商品一覧
+  U->>P: また詳細から戻る
+  P->>API: GET /products(また最初から)
+  Note over P: また読み込み中(約3秒)
+  API-->>P: 商品一覧
