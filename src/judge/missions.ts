@@ -42,8 +42,8 @@ export const missions: Mission[] = [
     file: 'src/mission/ProductListPage.tsx',
     steps: [
       'まず今のまま、一覧 → 商品 → 「一覧へ戻る」と操作し、3秒待たされるのを確かめる',
-      'useQuery に書き換えたら、ページを再読み込みして、読み込み中が出るのを確かめる',
-      '同じ操作をして、すぐに一覧が出たら、「判定する」を押す',
+      'useQuery に書き換えたら、ページを再読み込みして、最初だけ読み込み中が出るのを確かめる',
+      'もう一度、一覧 → 商品 → 「一覧へ戻る」と操作して、すぐに一覧が出たら、「判定する」を押す',
     ],
     learned: 'useQuery は queryKey と queryFn を渡すだけで、通信状態・結果をまとめて扱い、取ってきたデータをキャッシュして使い回せる。',
     checks: [
@@ -64,9 +64,9 @@ export const missions: Mission[] = [
     file: 'src/mission/ProductListPage.tsx',
     steps: [
       'まず今のまま、一覧 → 商品 → 「一覧へ戻る」と操作する',
-      '「🔄 裏で更新中…」が出て、右の欄の GET /products が増えるのを確かめる',
+      '「裏で更新中…」が出て、右の欄の GET /products が増えるのを確かめる',
       'staleTime を設定したら、同じ操作をもう一度する',
-      '🔄 が出ず、リクエストも増えなくなったら、「判定する」を押す',
+      '「裏で更新中…」が出ず、リクエストも増えなくなったら、「判定する」を押す',
     ],
     learned: 'staleTime は「新鮮とみなす期間」。その間は、画面を開き直しても再取得しない。',
     checks: [
@@ -81,7 +81,7 @@ export const missions: Mission[] = [
     badge: '発1',
     title: '発展1: 商品詳細を useQuery に置き換える',
     required: false,
-    goal: '商品詳細の取得も、useQuery に置き換えよう',
+    goal: '同じチームのエンジニアの依頼: 商品詳細も useQuery にしておこう',
     file: 'src/mission/ProductDetailPage.tsx',
     steps: ['コードを書き換えたら、一覧から商品を開く', '詳細が表示されたら、「判定する」を押す'],
     learned: 'queryKey に id を含めると、商品ごとに別々のキャッシュになる。',
@@ -97,7 +97,7 @@ export const missions: Mission[] = [
     badge: '発2',
     title: '発展2: 検索条件を Query Key に含める',
     required: false,
-    goal: '検索結果がキーワードで変わるように直そう',
+    goal: '店長の依頼: 検索で、キーワードに合う商品が出るようにしよう',
     file: 'src/mission/SearchPage.tsx',
     steps: [
       '画面上部の「検索」を開き、今は結果が変わらないことを確かめる',
@@ -117,7 +117,7 @@ export const missions: Mission[] = [
     badge: '発4',
     title: '発展4: useMutation と invalidateQueries',
     required: false,
-    goal: '購入したら、在庫の表示が最新になるようにしよう',
+    goal: '店長の依頼: 購入したら、在庫の表示が減るようにしよう',
     file: 'src/mission/PurchaseButton.tsx',
     steps: [
       '商品詳細で「購入する」を押し、今は在庫の表示が変わらないことを確かめる',
