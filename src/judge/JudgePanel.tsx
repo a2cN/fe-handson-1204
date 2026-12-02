@@ -21,11 +21,19 @@ export function JudgePanel() {
   // バッジを押して選んだ課題。未選択なら、まだクリアしていない最初の課題を「今やること」にする
   const [selectedId, setSelectedId] = useState<string | null>(null)
 
-  // 解答例のページでは「今やること」を出さない(課題ではないため)
   const isAnswerPage = useLocation().pathname.startsWith('/answers')
 
   const firstUncleared = missions.find((m) => !earned.includes(m.id)) ?? null
   const current = missions.find((m) => m.id === selectedId) ?? firstUncleared
+
+  // 解答例のページでは、バッジも「判定する」も出さない(答えを動かしてクリアしても意味がないため)
+  if (isAnswerPage) {
+    return (
+      <section className="judge-panel" aria-label="判定">
+        <p className="judge-answer-note">解答例のページです。判定は、自分のコード(http://localhost:5173/)で行います。</p>
+      </section>
+    )
+  }
 
   const judge = () => {
     const next = missions.map((mission) => {
@@ -52,14 +60,12 @@ export function JudgePanel() {
 
   return (
     <section className="judge-panel" aria-label="判定">
-      {!isAnswerPage && (
-        <CurrentMission
-          mission={current}
-          index={current ? missions.indexOf(current) : missions.length}
-          total={missions.length}
-          isCleared={current ? earned.includes(current.id) : true}
-        />
-      )}
+      <CurrentMission
+        mission={current}
+        index={current ? missions.indexOf(current) : missions.length}
+        total={missions.length}
+        isCleared={current ? earned.includes(current.id) : true}
+      />
 
       <ul className="badges" aria-label="バッジ(押すと、その課題を表示)">
         {missions.map((m) => {

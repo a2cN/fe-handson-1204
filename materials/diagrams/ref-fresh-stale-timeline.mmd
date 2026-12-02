@@ -1,0 +1,9 @@
+flowchart LR
+  T0["0:00<br>取得した"] --> F["fresh(新鮮)<br>戻っても再取得しない"]
+  F --> T1["1:00<br>staleTime が過ぎた"]
+  T1 --> S["stale(古い)<br>きっかけがあれば<br>裏で再取得する"]
+  S -->|再取得した| T0
+  classDef fresh fill:#e8f5e9,stroke:#2e7d32,color:#333
+  classDef stale fill:#fff3e0,stroke:#ef6c00,color:#333
+  class F fresh
+  class S stale

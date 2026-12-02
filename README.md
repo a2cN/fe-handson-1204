@@ -12,7 +12,17 @@ TanStack Query を使ったサーバー状態の管理(データの取得、キ�
 |---|---|
 | [ミッション](materials/missions.md) | 遊び方、ルール、ミッション1・2(必須) |
 | [発展ミッション](materials/advanced.md) | 発展1〜4(早く終わった人向け) |
-| [資料の目次](materials/README.md) | `materials/` にある資料の一覧(技術の解説も、今後ここに追加します) |
+| [資料の目次](materials/README.md) | `materials/` にある資料の一覧 |
+
+### 技術リファレンス(解いていて分からなくなったら)
+
+TanStack Query の使い方を、図と短いコードで説明したページです。ミッションの「やること」の下にも、リンクがあります。
+
+| ページ | こんなときに読む | 使うミッション |
+|---|---|---|
+| [useQuery の基本](materials/reference/01-use-query.md) | `useQuery` に何を渡し、何が返ってくるか知りたい | ミッション1 |
+| [キャッシュとバックグラウンド再取得](materials/reference/02-cache-and-refetch.md) | なぜ戻るとすぐ表示されるのか、「裏で更新中…」は何か知りたい | ミッション1・2 |
+| [staleTime](materials/reference/03-stale-time.md) | fresh と stale、再取得を止める方法を知りたい | ミッション2 |
 
 ## 準備
 

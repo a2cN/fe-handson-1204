@@ -63,10 +63,12 @@ npm run dev
 
 1. `useState` 3つと `useEffect` を消す
 2. `useQuery` で商品一覧を取得する(`queryKey: ['products']`、`queryFn: fetchProducts`)
-3. `isPending` なら `<LoadingView />`、`isError` なら `<ErrorView />` を返す
+3. `isPending` なら `<LoadingView />`、`isError` なら `<ErrorView error={error} />` を返す
 4. `data` を `<ProductList>` に渡す
 
 講義の「STEP 2 useQuery の使われ方」と同じ形です。
+
+解説: [useQuery の基本](reference/01-use-query.md)、[キャッシュとバックグラウンド再取得](reference/02-cache-and-refetch.md)
 
 ### 確かめよう
 
@@ -122,6 +124,8 @@ npm run dev
 ### やること
 
 1. `useQuery` に `staleTime: 30_000` を足す(単位はミリ秒。30秒は `30_000`)
+
+解説: [staleTime](reference/03-stale-time.md)
 
 ![fresh と stale](diagrams/m2-fresh-stale.svg)
 

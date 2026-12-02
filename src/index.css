@@ -69,6 +69,7 @@ a { color: inherit; text-decoration: none; }
 
 /* 判定パネル */
 .judge-panel { padding: 16px; border-bottom: 1px solid #ddd; display: flex; flex-direction: column; gap: 8px; }
+.judge-answer-note { margin: 0; font-size: 0.85rem; color: #555; }
 .badges { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; }
 .badge {
   border: 2px solid transparent; cursor: pointer; padding: 0;

@@ -27,7 +27,7 @@
 1. `useState` と `useEffect` を消す(`Result` の型も要らなくなる)
 2. `useQuery` で商品を1つ取得する(`queryFn: () => fetchProduct(id)`)
 3. `queryKey` に商品の id を含めて、`['products', id]` にする
-4. `isPending` / `isError` で `<LoadingView />` / `<ErrorView />` を返し、`data` を `<ProductDetail>` と `<PurchaseButton>` に渡す
+4. `isPending` / `isError` で `<LoadingView />` / `<ErrorView error={error} />` を返し、`data` を `<ProductDetail>` と `<PurchaseButton>` に渡す
 
 `queryKey` が商品ごとに違うので、キャッシュも商品ごとに分かれます。
 

@@ -1,0 +1,10 @@
+flowchart LR
+  start(["useQuery を呼ぶ"]) --> P["Pending(通信中)<br>isPending: true<br>data はまだない"]
+  P -->|取得できた| S["Success(取得成功)<br>data に結果が入る"]
+  P -->|3回やり直しても失敗| E["Error(取得失敗)<br>isError: true<br>error に理由が入る"]
+  classDef pending fill:#fff3e0,stroke:#ef6c00,color:#333
+  classDef success fill:#e8f5e9,stroke:#2e7d32,color:#333
+  classDef error fill:#ffebee,stroke:#c62828,color:#333
+  class P pending
+  class S success
+  class E error

@@ -7,6 +7,14 @@
 | [missions.md](missions.md) | ミッション: ショップの設定、遊び方、ルール、ミッション1・2(必須) |
 | [advanced.md](advanced.md) | 発展ミッション: 発展1〜4 |
 
-技術の解説(TanStack Query の考え方、`queryKey`、`staleTime` など)も、今後ここに追加する予定です。
+## 技術リファレンス
+
+ミッションを解きながら、必要なところだけ読んでください。
+
+| ページ | 使うミッション |
+|---|---|
+| [useQuery の基本](reference/01-use-query.md) | ミッション1 |
+| [キャッシュとバックグラウンド再取得](reference/02-cache-and-refetch.md) | ミッション1・2 |
+| [staleTime](reference/03-stale-time.md) | ミッション2 |
 
 講座の企画や講師向けの資料(当日の進行表など)は、ここではなく `docs/` に置きます。
