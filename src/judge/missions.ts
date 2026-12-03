@@ -4,6 +4,7 @@ import { judgeEvents } from './events'
 import {
   countSearchKeywordsCached,
   hasDetailQueryWithId,
+  hasDevtoolsOnScreen,
   hasListData,
   hasRefetchAfterPurchase,
   hasSuccessfulMutation,
@@ -24,6 +25,8 @@ export type Mission = {
   goal: string
   /** 編集するファイル */
   file: string
+  /** 説明の資料 */
+  doc: string
   /** 判定の前にする操作の手順 */
   steps: string[]
   learned: string
@@ -40,6 +43,7 @@ export const missions: Mission[] = [
     required: true,
     goal: '店長の依頼: 一覧に戻るたびに待たされるのを、なんとかしよう',
     file: 'src/mission/ProductListPage.tsx',
+    doc: 'materials/missions.md',
     steps: [
       'まず今のまま、一覧 → 商品 → 「一覧へ戻る」と操作し、3秒待たされるのを確かめる',
       'useQuery に書き換えたら、ページを再読み込みして、最初だけ読み込み中が出るのを確かめる',
@@ -62,6 +66,7 @@ export const missions: Mission[] = [
     required: true,
     goal: 'バックエンド担当の依頼: 一覧の API を呼ぶ回数を減らそう',
     file: 'src/mission/ProductListPage.tsx',
+    doc: 'materials/missions.md',
     steps: [
       'まず今のまま、一覧 → 商品 → 「一覧へ戻る」と操作する',
       '「裏で更新中…」が出て、右の欄の GET /products が増えるのを確かめる',
@@ -83,6 +88,7 @@ export const missions: Mission[] = [
     required: false,
     goal: '同じチームのエンジニアの依頼: 商品詳細も useQuery にしておこう',
     file: 'src/mission/ProductDetailPage.tsx',
+    doc: 'materials/advanced.md',
     steps: ['コードを書き換えたら、一覧から商品を開く', '詳細が表示されたら、「判定する」を押す'],
     learned: 'queryKey に id を含めると、商品ごとに別々のキャッシュになる。',
     checks: [
@@ -99,6 +105,7 @@ export const missions: Mission[] = [
     required: false,
     goal: '店長の依頼: 検索で、キーワードに合う商品が出るようにしよう',
     file: 'src/mission/SearchPage.tsx',
+    doc: 'materials/advanced.md',
     steps: [
       '画面上部の「検索」を開き、今は結果が変わらないことを確かめる',
       'コードを直したら、2種類のキーワードで検索する(例: マウス、オーディオ)',
@@ -113,12 +120,28 @@ export const missions: Mission[] = [
     ],
   },
   {
+    id: 'advanced3',
+    badge: '発3',
+    title: '発展3: TanStack Query Devtools を使う',
+    required: false,
+    goal: '先輩エンジニアの依頼: キャッシュの中身を目で見られるようにしよう',
+    file: 'src/mission/DevtoolsSetup.tsx',
+    doc: 'materials/advanced.md',
+    steps: [
+      'コードを書き換えたら、画面の左下に Devtools のボタンが出るのを確かめる',
+      'ボタンを押して、キャッシュの一覧が見えたら、「判定する」を押す',
+    ],
+    learned: 'Devtools を使うと、キャッシュの中身と、fresh / stale などの状態を目で確かめられる。',
+    checks: [{ label: 'Devtools が画面に出ている', passed: hasDevtoolsOnScreen }],
+  },
+  {
     id: 'advanced4',
     badge: '発4',
     title: '発展4: useMutation と invalidateQueries',
     required: false,
     goal: '店長の依頼: 購入したら、在庫の表示が減るようにしよう',
     file: 'src/mission/PurchaseButton.tsx',
+    doc: 'materials/advanced.md',
     steps: [
       '商品詳細で「購入する」を押し、今は在庫の表示が変わらないことを確かめる',
       'コードを直したら、もう一度「購入する」を押す',

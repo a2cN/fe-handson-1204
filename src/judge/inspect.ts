@@ -65,3 +65,8 @@ export function hasRefetchAfterPurchase() {
     .slice(lastPatch + 1)
     .some((r) => r.method === 'GET' && r.path.startsWith('/products'))
 }
+
+/** TanStack Query Devtools が画面にあるか(ReactQueryDevtools は、この class の div を置く) */
+export function hasDevtoolsOnScreen() {
+  return document.querySelector('.tsqd-parent-container') !== null
+}

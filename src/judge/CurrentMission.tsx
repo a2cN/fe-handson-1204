@@ -15,9 +15,6 @@ export function CurrentMission({ mission, index, total, isCleared }: Props) {
       <section className="current-mission current-mission-done" aria-label="今やること">
         <p className="current-mission-label">ALL CLEAR!</p>
         <h2 className="current-mission-goal">すべての課題をクリアしました 🎉</h2>
-        <p className="current-mission-note">
-          発展3(Devtools)は判定の対象外です。src/mission/DevtoolsSetup.tsx で試してみよう。
-        </p>
       </section>
     )
   }
@@ -35,6 +32,9 @@ export function CurrentMission({ mission, index, total, isCleared }: Props) {
       <h2 className="current-mission-goal">{mission.goal}</h2>
       <p className="current-mission-file">
         編集するファイル: <code>{mission.file}</code>
+      </p>
+      <p className="current-mission-file">
+        説明: <code>{mission.doc}</code>
       </p>
       {isCleared ? (
         <p className="current-mission-note">✅ この課題はクリア済みです。</p>
