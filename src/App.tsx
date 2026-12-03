@@ -24,6 +24,7 @@ export default function App() {
         <Link to="/" className="logo">
           Handson Shop
         </Link>
+        <span className="header-sub">TanStack Query ハンズオン</span>
       </header>
       <main className="main">
         <Routes>
@@ -85,8 +86,12 @@ export default function App() {
         </Routes>
       </main>
       <div className="sidebar">
-        <JudgePanel />
-        <RequestPanel />
+        <div className="sidebar-section">
+          <JudgePanel />
+        </div>
+        <div className="sidebar-section">
+          <RequestPanel />
+        </div>
       </div>
     </div>
   )

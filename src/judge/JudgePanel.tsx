@@ -93,11 +93,11 @@ export function JudgePanel() {
         })}
       </ul>
 
-      <button type="button" className="judge-button" onClick={judge}>
+      <button type="button" className="btn btn-primary judge-button" onClick={judge}>
         判定する
       </button>
       {earned.length > 0 && (
-        <button type="button" className="judge-reset" onClick={() => badgeStore.reset()}>
+        <button type="button" className="link-button judge-reset" onClick={() => badgeStore.reset()}>
           バッジをリセット
         </button>
       )}
@@ -140,7 +140,7 @@ export function JudgePanel() {
               </div>
             )}
 
-            <button type="button" onClick={close}>
+            <button type="button" className="btn btn-primary" onClick={close}>
               閉じる
             </button>
           </div>

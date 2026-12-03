@@ -29,7 +29,7 @@ export function SearchForm({ defaultValue, onSearch }: Props) {
         placeholder="キーワード(例: マウス、オーディオ)"
         aria-label="キーワード"
       />
-      <button type="submit">検索</button>
+      <button type="submit" className="btn btn-primary">検索</button>
     </form>
   )
 }

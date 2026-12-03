@@ -17,33 +17,36 @@ export function RequestPanel() {
 
   return (
     <aside className="request-panel" aria-label="API リクエスト">
+      <h2 className="sidebar-heading">API リクエスト</h2>
       <div className="request-count">
-        API リクエスト <strong>{requests.length}</strong> 回
+        <strong>{requests.length}</strong> 回
       </div>
       <p className="request-note">遅延: {API_DELAY_MS} ms(商品一覧の取得のみ)</p>
 
-      <label className="request-toggle">
-        <input
-          type="checkbox"
-          checked={simulateError}
-          onChange={(e) => apiStore.setSimulateError(e.target.checked)}
-        />
-        エラーを発生させる
-      </label>
-
-      <button type="button" onClick={() => apiStore.clearLog()}>
-        履歴をクリア
-      </button>
+      <div className="request-controls">
+        <label className="request-toggle">
+          <input
+            type="checkbox"
+            checked={simulateError}
+            onChange={(e) => apiStore.setSimulateError(e.target.checked)}
+          />
+          エラーを発生させる
+        </label>
+        <button type="button" className="btn btn-small" onClick={() => apiStore.clearLog()}>
+          履歴をクリア
+        </button>
+      </div>
 
       <ol className="request-log" reversed>
         {[...requests].reverse().map((r) => (
           <li key={r.id} className={`request-${r.status}`}>
-            <span>{r.startedAt.toLocaleTimeString('ja-JP')}</span>
-            <code>
-              {r.method} {r.path}
+            <span className="request-time">{r.startedAt.toLocaleTimeString('ja-JP')}</span>
+            <code className="request-path">
+              <span className={`request-method request-method-${r.method}`}>{r.method}</span>
+              {r.path}
+              {r.delayed && <span title="遅延あり"> ⏱</span>}
             </code>
-            {r.delayed && <span title="遅延あり">⏱</span>}
-            <span>{statusLabel[r.status]}</span>
+            <span className="request-status">{statusLabel[r.status]}</span>
           </li>
         ))}
       </ol>

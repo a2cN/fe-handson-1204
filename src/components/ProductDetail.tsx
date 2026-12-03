@@ -18,6 +18,9 @@ export function ProductDetail({ product, actions }: Props) {
       <Link to={base || '/'} className="back-link">
         ← 一覧へ戻る
       </Link>
+      <div className="product-thumb product-thumb-large" data-category={product.category} aria-hidden="true">
+        {product.name.slice(0, 1)}
+      </div>
       <span className="product-category">{product.category}</span>
       <h1 className="page-title">{product.name}</h1>
       <p className="product-price">{formatPrice(product.price)}</p>

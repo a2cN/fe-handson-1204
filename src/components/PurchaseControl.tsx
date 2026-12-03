@@ -10,7 +10,7 @@ type Props = {
 export function PurchaseControl({ onPurchase, isPurchasing, soldOut, message }: Props) {
   return (
     <div className="purchase">
-      <button type="button" onClick={onPurchase} disabled={isPurchasing || soldOut}>
+      <button type="button" className="btn btn-primary" onClick={onPurchase} disabled={isPurchasing || soldOut}>
         {soldOut ? '在庫切れ' : isPurchasing ? '購入中…' : '購入する'}
       </button>
       {message && <p className="purchase-message">{message}</p>}

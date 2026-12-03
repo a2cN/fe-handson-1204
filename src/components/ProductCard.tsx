@@ -12,6 +12,9 @@ export function ProductCard({ product }: Props) {
   return (
     // 課題では /products/1、解答例では /answers/mission1/products/1 になる
     <Link to={`${base}/products/${product.id}`} className="product-card">
+      <span className="product-thumb" data-category={product.category} aria-hidden="true">
+        {product.name.slice(0, 1)}
+      </span>
       <span className="product-category">{product.category}</span>
       <span className="product-name">{product.name}</span>
       <span className="product-price">{formatPrice(product.price)}</span>

@@ -1,0 +1,70 @@
+/* ショップの画面: 商品一覧、詳細、検索、購入、読み込み中とエラー。 */
+.product-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+.product-card {
+  display: flex; flex-direction: column; gap: 4px; height: 100%;
+  padding: 12px 12px 16px; background: var(--color-surface);
+  border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.15s, transform 0.15s, border-color 0.15s;
+}
+.product-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--color-primary-line); }
+
+/* 商品の画像の代わり。カテゴリーごとに色を変える */
+.product-thumb {
+  display: grid; place-items: center; aspect-ratio: 16 / 9; margin-bottom: 8px;
+  border-radius: var(--radius-md); font-size: 1.6rem; font-weight: 800; color: rgb(255 255 255 / 0.9);
+  background: linear-gradient(135deg, var(--thumb-from, #94a3b8), var(--thumb-to, #64748b));
+}
+.product-thumb-large { aspect-ratio: 3 / 1; font-size: 3rem; margin-bottom: 16px; }
+[data-category='周辺機器'] { --thumb-from: #60a5fa; --thumb-to: #2563eb; }
+[data-category='オーディオ'] { --thumb-from: #c084fc; --thumb-to: #7c3aed; }
+[data-category='照明'] { --thumb-from: #fbbf24; --thumb-to: #d97706; }
+[data-category='デスク'] { --thumb-from: #34d399; --thumb-to: #059669; }
+[data-category='家具'] { --thumb-from: #f87171; --thumb-to: #dc2626; }
+[data-category='小物'] { --thumb-from: #f472b6; --thumb-to: #db2777; }
+
+.product-category {
+  align-self: flex-start; padding: 1px 8px; border-radius: 999px;
+  background: var(--color-bg); font-size: 0.75rem; color: var(--color-muted);
+}
+.product-name { font-weight: 700; }
+.product-price { margin: 0; font-size: 1.1rem; font-weight: 800; color: var(--color-primary); }
+
+.product-detail {
+  max-width: 600px; padding: 24px; background: var(--color-surface);
+  border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+}
+.product-detail .product-price { font-size: 1.5rem; }
+.product-stock {
+  display: inline-block; padding: 4px 12px; border-radius: 999px;
+  background: var(--color-primary-soft); color: var(--color-primary); font-weight: 700;
+}
+.back-link { display: inline-block; margin-bottom: 16px; color: var(--color-primary); font-weight: 600; }
+.back-link:hover { text-decoration: underline; }
+
+.purchase { margin-top: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.purchase-message { margin: 0; font-size: 0.9rem; color: var(--color-success); font-weight: 600; }
+
+.search-form { display: flex; gap: 8px; margin-bottom: 16px; }
+.search-form input {
+  flex: 1; max-width: 400px; padding: 8px 12px; font: inherit;
+  border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface);
+}
+.search-form input:focus { outline: 2px solid var(--color-primary); outline-offset: -1px; }
+
+.status-view { padding: 48px 24px; text-align: center; color: var(--color-muted); }
+.status-error { margin: 0; border-radius: var(--radius-lg); background: var(--color-danger-soft); color: var(--color-danger); }
+.status-detail { font-size: 0.85rem; }
+
+/* 裏で再取得しているあいだの表示(BackgroundFetchBadge) */
+.background-fetch {
+  font-size: 0.85rem; padding: 2px 10px; border-radius: 999px;
+  background: var(--color-warning-soft); color: var(--color-warning); border: 1px solid #fcd38d;
+  animation: background-fetch-pulse 1.2s ease-in-out infinite;
+}
+@keyframes background-fetch-pulse {
+  50% { opacity: 0.55; }
+}

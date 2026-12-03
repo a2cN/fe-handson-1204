@@ -1,0 +1,48 @@
+/* 画面の骨組み: ヘッダー、左のショップ、右の欄。 */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+
+.header {
+  grid-column: 1 / -1;
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 14px 28px;
+  background: var(--color-primary); color: #fff;
+}
+.logo { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.02em; }
+.header-sub { font-size: 0.8rem; opacity: 0.8; }
+
+.main { grid-column: 1; grid-row: 2; padding: 24px 28px; min-width: 0; }
+.page-title { margin: 8px 0 16px; font-size: 1.5rem; }
+.page-title-row { display: flex; align-items: center; gap: 12px; }
+
+.sidebar {
+  grid-column: 2; grid-row: 2;
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 16px; background: var(--color-bg); border-left: 1px solid var(--color-border);
+}
+.sidebar-section {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+}
+.sidebar-heading {
+  margin: 0; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; color: var(--color-muted);
+}
+
+/* 一覧と検索の切り替え */
+.scope-nav { display: flex; gap: 4px; margin-bottom: 16px; }
+.scope-nav a {
+  padding: 6px 14px; border-radius: 999px; font-size: 0.9rem; color: var(--color-muted);
+}
+.scope-nav a:hover { background: var(--color-surface); }
+.scope-nav a.active { background: var(--color-surface); color: var(--color-text); font-weight: 700; box-shadow: var(--shadow-sm); }
+
+/* 解答例のページの目印 */
+.answer-banner {
+  margin: 0 0 16px; padding: 10px 14px; border-radius: var(--radius-md);
+  background: var(--color-warning-soft); color: var(--color-warning);
+  border: 1px solid #fcd38d; font-size: 0.9rem; font-weight: 700;
+}

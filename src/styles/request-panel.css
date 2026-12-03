@@ -1,0 +1,29 @@
+/* 右の欄の下: API リクエストの回数と履歴。 */
+.request-panel { padding: 14px; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.request-count { display: flex; align-items: baseline; gap: 6px; font-size: 0.9rem; color: var(--color-muted); }
+.request-count strong { font-size: 2.4rem; line-height: 1; color: var(--color-text); font-variant-numeric: tabular-nums; }
+.request-note { margin: 0; font-size: 0.75rem; color: var(--color-muted); }
+.request-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.8rem; }
+.request-toggle { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+.request-log {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 4px; font-size: 0.75rem;
+}
+.request-log li {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px;
+  padding: 4px 8px; border-radius: var(--radius-sm); background: var(--color-bg);
+}
+.request-time { color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.request-path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.request-method {
+  display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 4px;
+  font-size: 0.7rem; font-weight: 800; color: #fff; background: var(--color-muted);
+}
+.request-method-GET { background: #2563eb; }
+.request-method-PATCH { background: #9333ea; }
+.request-status { font-weight: 700; }
+.request-pending .request-status { color: var(--color-warning); }
+.request-success .request-status { color: var(--color-success); }
+.request-log li.request-error { background: var(--color-danger-soft); }
+.request-error .request-status { color: var(--color-danger); }
